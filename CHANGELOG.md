@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/jpe-nix/nix-codex/compare/v1.0.1...v1.0.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ci:** run the merge gate on every result ([#76](https://github.com/jpe-nix/nix-codex/issues/76)) ([f9ea1da](https://github.com/jpe-nix/nix-codex/commit/f9ea1da569838adbdde647fc0380de4ae038521b))
+
 ## [1.0.1](https://github.com/dryvist/nix-codex/compare/v1.0.0...v1.0.1) (2026-10-17)
 
 
