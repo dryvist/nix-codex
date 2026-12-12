@@ -1,0 +1,37 @@
+name: CI Gate
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    uses: JacobPEvans/.github/.github/workflows/_nix-validate.yml@v1
+    with:
+      runner_label: ubuntu-latest
+      all_systems: false
+
+  macos:
+    needs: linux
+    uses: JacobPEvans/.github/.github/workflows/_nix-validate.yml@v1
+    with:
+      runner_label: macos-latest
+      all_systems: false
+
+  gate:
+    needs: [linux, macos]
+    # Always runs, even on cancellation, so a failed or cancelled job fails `gate / Merge Gate`.
+    if: ${{ github.event_name == 'pull_request' && always() }}
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
+    with:
+      profile: nix
+      all_systems: false
+      caller_jobs: ${{ toJSON(needs) }}
